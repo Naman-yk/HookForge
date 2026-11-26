@@ -26,6 +26,7 @@
   },
   "homepage": "https://github.com/Naman-yk/HookForge#readme",
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1176.0",
     "@prisma/adapter-pg": "^7.10.0",
     "@prisma/client": "^7.10.0",
     "dotenv": "^18.0.3",

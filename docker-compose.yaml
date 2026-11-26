@@ -16,5 +16,20 @@ services:
       timeout: 3s
       retries: 10
 
+  minio:
+    image: minio/minio:latest
+    container_name: hookforge-minio
+    command: server /data --console-address ":9001"
+    ports:
+      - "9010:9000" # S3 API // look here 9010 is of my laptop we must change 9010 if we using this on laptop and container 9001 is the private internal port MINIO is listening to inside its isolated Linux sabdbox.
+      - "9011:9001" # Web Console UI
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: hookforge_minio_dev_password
+    volumes:
+      - minio_data:/data
+    restart: unless-stopped
+
 volumes:
   postgres_data:
+  minio_data:
