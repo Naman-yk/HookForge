@@ -8,7 +8,7 @@ import deliveryRoutes from "./routes/delivery.routes";
 const app = express();
 
 app.use(express.json({
-    limit: "1mb",
+    limit: "11mb",
 }));
 
 app.use("/v1/deliveries", deliveryRoutes);

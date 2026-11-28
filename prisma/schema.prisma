@@ -67,6 +67,11 @@ model Event {
 
   eventType      String
   payload        Json
+  payloadObjectKey String?
+
+  payloadSizeBytes Int @default(0)
+  payloadSha256 String?
+  
   idempotencyKey String?
 
   createdAt DateTime @default(now()) @db.Timestamptz(3)
