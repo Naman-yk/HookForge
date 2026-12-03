@@ -26,6 +26,12 @@ export interface StorePayload {
 
 
 }
+export class PayloadTooLargeError extends Error {
+    constructor(maxBytes: number) {
+        super(`Payload exceeds maximum allowed size of ${maxBytes} bytes`);
+        this.name = "PayloadTooLargeError";
+    }
+}
 
 export function serializePayload(payload: Record<string, unknown>): {
 
@@ -61,7 +67,10 @@ export async function StorePayload(params: {
 
 
     if (sizeBytes > ObjectStorageConfig.maxPayloadBytes) {
-        throw new Error(`Payload exceeds maximum allowed size of ${ObjectStorageConfig.maxPayloadBytes} bytes`);
+
+        throw new PayloadTooLargeError(
+            ObjectStorageConfig.maxPayloadBytes
+        );
     }
 
     if (sizeBytes <= ObjectStorageConfig.inlineThresholdBytes) {

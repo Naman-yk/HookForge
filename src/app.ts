@@ -7,6 +7,10 @@ import deliveryRoutes from "./routes/delivery.routes";
 
 const app = express();
 
+// do u know i have written 11 mib even the limit is 10 mb
+// this is because the HTTP request includes the json syntax and envelop fields in addition to the serialized payload.
+// howevr in the furhter backend we will still enforce the actual payload limit separately
+
 app.use(express.json({
     limit: "11mb",
 }));

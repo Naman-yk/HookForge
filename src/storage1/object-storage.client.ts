@@ -81,6 +81,7 @@ export async function uploadObject(
     metadata?: Record<string, string>,
 
 ): Promise<void> {
+    await ensurePayloadBucket();
     await s3Client.send(
         new PutObjectCommand({
             Bucket: ObjectStorageConfig.bucket,
@@ -93,6 +94,7 @@ export async function uploadObject(
 }
 
 export async function downloadObject(key: string): Promise<string> {
+    await ensurePayloadBucket();
     const response = await s3Client.send(
         new GetObjectCommand({
             Bucket: ObjectStorageConfig.bucket,
@@ -109,6 +111,7 @@ export async function downloadObject(key: string): Promise<string> {
 }
 
 export async function deleteObject(key: string): Promise<void> {
+    await ensurePayloadBucket();
     await s3Client.send(
         new DeleteObjectCommand({
             Bucket: ObjectStorageConfig.bucket,

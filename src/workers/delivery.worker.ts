@@ -18,6 +18,8 @@ import { startLeaseRefresh } from "./job.lease-manager";
 
 import { WORKER_CONFIG } from "./worker.config";
 
+import { loadPayload } from "../storage1/payload.storage";
+
 
 const WORKER_ID = `worker-${randomUUID()}`;
 
@@ -65,6 +67,13 @@ async function deliverJob(jobId: string) {
 
     }, WORKER_CONFIG.deliveryTimeoutMs);
 
+    const payload = await loadPayload({
+        inlinePayload: job.event.payload,
+        objectKey: job.event.payloadObjectKey,
+        expectedSha256: job.event.payloadSha256,
+
+    });
+
     try {
         const response = await fetch(job.endpoint.url, {
             method: "POST",
@@ -82,7 +91,8 @@ async function deliverJob(jobId: string) {
 
             },
 
-            body: JSON.stringify(job.event.payload),
+
+            body: JSON.stringify(payload),
 
             signal: controller.signal,
         });

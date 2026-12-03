@@ -5,6 +5,8 @@
  */
 import { env } from "./env-validation";
 
+import "dotenv/config";
+
 
 
 function requiredEnv(name: string): string {

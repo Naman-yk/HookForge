@@ -160,6 +160,12 @@ export async function createEvent({
             }
         }
 
+        // this below code if for say when two-three request comes at a same time then then what happens
+        // one gets inserted and other gets a prisma P2002 error so as postgel @unique(idempotencyKey,idempotencyKey);
+
+        // for that we check in if condintion that if both is true it means it was previously duplicated so we have to take care of that that is why we have put this thing here
+
+
 
 
         if (idempotencyKey && isUniqueConstraintError(error)) {
@@ -189,6 +195,26 @@ export async function createEvent({
 
     }
     throw error;
+
+
+    /* Inspect the constraint: Don't treat every Prisma P2002 as an idempotency conflict.
+
+
+
+Payload cleanup: Handle orphaned MinIO objects safely, including cleanup failures.
+
+
+
+Consistent response: Return the original event and delivery jobs for duplicate requests.
+
+
+
+Idempotency semantics: Decide what happens if someone reuses the same key with a different payload. Typically, reject it with a conflict rather than silently returning the old event.
+
+
+
+Retention: Define how long idempotency records remain available.
+*/
 
 
 
